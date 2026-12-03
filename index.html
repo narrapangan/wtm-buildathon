@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes prestations Québec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, trustworthy public-service tool; short sentences
+   IDEA: a government benefits letter/slip, but friendly: one question per card
+   PICTURE: the working screener itself, then result cards sorted Likely / Maybe / Not likely
+   COLOUR and TYPE: Quebec blue #0b3d91 dominant, white ground, maple red accent #d52b1e; Public Sans
+   LAYOUT: one calm column, max 680px, big tap targets, sticky top bar with FR/EN + Clear */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#111a2e,#e8edf7);--mut:light-dark(#53607a,#a3afc7);--blue:light-dark(#0b3d91,#7fa8ff);--blue-bg:light-dark(#0b3d91,#123063);--red:#d52b1e;--line:light-dark(#d9e0ec,#2a3858);--ok:light-dark(#0f6b3a,#6fd69b);--ok-bg:light-dark(#e6f4ec,#14301f);--may:light-dark(#8a5a00,#f0c35a);--may-bg:light-dark(#fff4dc,#33290f);--no:light-dark(#6b7280,#9aa3b5);--no-bg:light-dark(#f0f2f6,#1c2438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--blue-bg);color:#fff;display:flex;align-items:center;gap:8px;padding:10px max(4vw,14px)}
+header b{flex:1;font-weight:800;font-size:17px;cursor:pointer}
+header b span{color:#ffb4ad}
+.hb{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;padding:8px 12px;font:600 14px inherit;font-family:inherit;min-height:44px;cursor:pointer}
+.hb:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffb4ad;outline-offset:2px}
+main{max-width:680px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.2;margin:28px 0 10px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--mut)}
+.pas{display:grid;gap:10px;margin:18px 0}
+.pa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pa strong{display:block;color:var(--blue);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:14px;border:0;background:var(--red);color:#fff;font:700 17px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
+.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.per{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.per:hover{border-color:var(--blue)}
+.per b{display:block;font-size:17px;color:var(--blue)}
+.per small{color:var(--mut);font-size:14px}
+.small{font-size:13.5px;color:var(--mut)}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,28px);margin-top:14px;box-shadow:0 6px 24px -14px rgba(11,61,145,.35)}
+.qcard h1{font-size:clamp(24px,5vw,32px)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:start;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16.5px/1.3 inherit;font-family:inherit;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pick .opt{min-width:56px;text-align:center;padding:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.why{font-size:14px;color:var(--mut);margin-top:12px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.sum div{border-radius:14px;padding:12px;text-align:center}
+.sum b{display:block;font-size:clamp(28px,7vw,40px);line-height:1}
+.sum span{font-size:13.5px;font-weight:600}
+.L{background:var(--ok-bg);color:var(--ok)}.M{background:var(--may-bg);color:var(--may)}.N{background:var(--no-bg);color:var(--no)}
+.alert{background:var(--card);border:2px solid var(--red);border-radius:16px;padding:16px;margin:16px 0}
+.alert h2{margin:0 0 6px;font-size:20px;color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.card summary::-webkit-details-marker{display:none}
+.card h3{margin:0;font-size:17.5px;line-height:1.25}
+.lvl{font-size:12.5px;font-weight:700;color:var(--mut)}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.amt{grid-column:1/-1;font-size:14.5px;color:var(--mut)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.body ol{padding-inline-start:22px;margin:10px 0}
+.body li{margin:4px 0}
+.body a{color:var(--blue);font-weight:700}
+.reason{margin-top:12px}
+.disc{font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><b id="home" role="link" tabindex="0">Mes prestations <span>QC</span></b><button class="hb" id="lang" aria-label="Language">EN</button><button class="hb" id="clear">Effacer</button></header>
+<main id="app"><p>Chargement…</p></main>
+<script>
+{
+const S={lang:'fr',screen:'home',i:0,a:{}};
+const t=o=>o[S.lang];
+const T={
+ title:{fr:'Découvrez les aides auxquelles vous avez droit, en 2 minutes',en:'Find the benefits you can likely get, in 2 minutes'},
+ lead:{fr:'Fédéral et Québec dans un seul outil. Une réponse claire et quoi faire ensuite.',en:'Federal and Quebec programs in one place. A clear answer, and what to do next.'},
+ need:{fr:'Le besoin',en:'The need'},needT:{fr:'Beaucoup de ménages admissibles ne réclament jamais leurs prestations : les règles sont dispersées entre canada.ca, Revenu Québec et Québec.ca, et la plupart exigent une déclaration de revenus.',en:'Many eligible households never claim their benefits: rules are spread across canada.ca, Revenu Québec and Québec.ca, and most depend on filing a tax return.'},
+ aud:{fr:'Pour qui',en:'Who it is for'},audT:{fr:'Les ménages à faible revenu et les nouveaux arrivants au Québec, souvent sur téléphone.',en:'Low-income households and newcomers in Quebec, usually on a phone.'},
+ sol:{fr:'La solution',en:'The solution'},solT:{fr:'12 questions simples, 10 programmes, une réponse « probable / à vérifier / peu probable » et les étapes pour demander.',en:'12 plain questions, 10 programs, a "Likely / Maybe / Not likely" answer and the steps to apply.'},
+ start:{fr:'Commencer',en:'Start'},
+ priv:{fr:'Aucun compte, aucun nom, aucun NAS. Vos réponses restent dans ce navigateur et disparaissent quand vous fermez la page.',en:'No account, no name, no SIN. Your answers stay in this browser and disappear when you close the page.'},
+ demo:{fr:'Démo : profils exemples',en:'Demo: example profiles'},
+ next:{fr:'Suivant',en:'Next'},back:{fr:'Retour',en:'Back'},seeRes:{fr:'Voir mes résultats',en:'See my results'},
+ qof:{fr:'Question',en:'Question'},of:{fr:'sur',en:'of'},
+ resT:{fr:'Vos résultats',en:'Your results'},
+ L:{fr:'Probable',en:'Likely'},M:{fr:'À vérifier',en:'Maybe, check'},N:{fr:'Peu probable',en:'Not likely'},
+ Lf:{fr:'Probable, une fois vos impôts produits',en:'Likely, once you file'},
+ gL:{fr:'Vous pourriez y avoir droit',en:'You may qualify'},gM:{fr:'À vérifier',en:'Worth checking'},gN:{fr:'Peu probable pour l’instant',en:'Not likely for now'},
+ fileT:{fr:'Étape no 1 : produire vos déclarations de revenus',en:'Step 1: file your tax returns'},
+ fileB:{fr:'Produire une déclaration fédérale ET une déclaration du Québec débloque 8 des 10 programmes. Des cliniques d’impôts gratuites peuvent le faire pour vous.',en:'Filing a federal AND a Quebec return unlocks 8 of the 10 programs. Free tax clinics can do it for you.'},
+ clinic:{fr:'Trouver une clinique d’impôts gratuite',en:'Find a free tax clinic'},
+ why:{fr:'Pourquoi',en:'Why'},steps:{fr:'Quoi faire',en:'What to do'},off:{fr:'Page officielle',en:'Official page'},
+ max:{fr:'Maximum officiel',en:'Official maximum'},
+ disc:{fr:'Outil d’orientation seulement : il dit « vous pourriez avoir droit », jamais « vous avez droit ». Le gouvernement calcule le montant réel. Montants de l’année de prestations juillet 2026 à juin 2027 sauf indication, vérifiés le 3 décembre 2026. Prototype de buildathon.',en:'Guidance only: it says "you may qualify", never "you qualify". The government calculates the real amount. Amounts are for the July 2026 to June 2027 benefit year unless noted, checked December 3, 2026. Buildathon prototype.'},
+ again:{fr:'Recommencer',en:'Start over'},edit:{fr:'Modifier mes réponses',en:'Change my answers'},
+ clear:{fr:'Effacer',en:'Clear'},kids:{fr:'Enfants de moins de 18 ans',en:'Children under 18'},u6:{fr:'Dont moins de 6 ans',en:'Of those, under 6'},
+ whyQ:{fr:'Pourquoi on demande :',en:'Why we ask:'}
+};
+const o=(v,en,fr)=>({v,en,fr});
+const Q=[
+ {id:'qc',fr:'Habitez-vous au Québec ?',en:'Do you live in Quebec?',w:{fr:'Pour les programmes du Québec.',en:'For Quebec programs.'},o:[o('y','Yes','Oui'),o('n','No','Non')]},
+ {id:'age',fr:'Quel âge avez-vous ?',en:'How old are you?',w:{fr:'Allocation-logement, prestation pour personnes handicapées.',en:'Shelter Allowance, disability benefit.'},o:[o('u18','Under 18','Moins de 18 ans'),o('a18','18 to 49','18 à 49 ans'),o('a50','50 to 64','50 à 64 ans'),o('a65','65 or older','65 ans ou plus')]},
+ {id:'partner',fr:'Vivez-vous avec un conjoint ou une conjointe ?',en:'Do you live with a spouse or partner?',w:{fr:'Les seuils de revenu dépendent du type de ménage.',en:'Income limits depend on household type.'},o:[o('y','Yes','Oui'),o('n','No','Non')]},
+ {id:'kids',type:'kids',fr:'Combien d’enfants de moins de 18 ans vivent avec vous ?',en:'How many children under 18 live with you?',w:{fr:'Allocation canadienne pour enfants, Allocation famille.',en:'Canada Child Benefit, Family Allowance.'}},
+ {id:'status',fr:'Quel est votre statut au Canada ?',en:'What is your status in Canada?',w:{fr:'Certaines règles changent selon le statut.',en:'Some rules depend on status.'},o:[o('cit','Citizen','Citoyen ou citoyenne'),o('pr','Permanent resident','Résident permanent'),o('prot','Protected person (refugee)','Personne protégée (réfugiée)'),o('claim','Refugee claimant','Demandeur d’asile'),o('permit','Work or study permit','Permis de travail ou d’études'),o('other','Other / not sure','Autre / je ne sais pas')]},
+ {id:'months',when:a=>a.status==='permit',fr:'Depuis combien de temps vivez-vous au Canada ?',en:'How long have you lived in Canada?',w:{fr:'Règle des 18 mois pour les titulaires de permis.',en:'18-month rule for permit holders.'},o:[o('lt18','Under 18 months','Moins de 18 mois'),o('ge18','18 months or more','18 mois ou plus')]},
+ {id:'inc',fr:'Environ combien votre ménage a-t-il gagné l’an dernier, avant impôt ?',en:'About how much did your household earn last year, before tax?',w:{fr:'Une fourchette suffit. Jamais de montant exact.',en:'A range is enough. Never an exact amount.'},o:[o(0,'Under $15,000','Moins de 15 000 $'),o(1,'$15,000 to $25,000','15 000 $ à 25 000 $'),o(2,'$25,000 to $40,000','25 000 $ à 40 000 $'),o(3,'$40,000 to $60,000','40 000 $ à 60 000 $'),o(4,'$60,000 to $90,000','60 000 $ à 90 000 $'),o(5,'Over $90,000','Plus de 90 000 $'),o(-1,'Prefer not to say','Je préfère ne pas répondre')]},
+ {id:'work',fr:'Quelqu’un dans votre ménage a-t-il gagné un revenu de travail l’an dernier ?',en:'Did anyone in your household earn money from work last year?',w:{fr:'Allocation canadienne pour les travailleurs, prime au travail.',en:'Canada Workers Benefit, Work premium.'},o:[o('y','Yes','Oui'),o('n','No','Non')]},
+ {id:'home',fr:'Êtes-vous locataire ou propriétaire ?',en:'Do you rent or own?',w:{fr:'Allocation-logement, crédit d’impôt pour solidarité.',en:'Shelter Allowance, Solidarity tax credit.'},o:[o('rh','Rent, more than a third of income','Locataire, plus du tiers du revenu'),o('rl','Rent, less than a third of income','Locataire, moins du tiers du revenu'),o('own','Own','Propriétaire'),o('oth','Other','Autre')]},
+ {id:'dental',fr:'Avez-vous une assurance dentaire (travail ou régime privé) ?',en:'Do you have dental insurance through work or a plan?',w:{fr:'Régime canadien de soins dentaires.',en:'Canadian Dental Care Plan.'},o:[o('y','Yes','Oui'),o('n','No','Non'),o('u','Not sure','Je ne sais pas')]},
+ {id:'dis',fr:'Une personne a-t-elle un handicap ou un problème de santé de longue durée qui limite sa vie quotidienne ?',en:'Does anyone have a long-term disability or health condition that limits daily life?',w:{fr:'Prestation canadienne pour les personnes handicapées.',en:'Canada Disability Benefit.'},o:[o('y','Yes','Oui'),o('n','No','Non'),o('u','Prefer not to say','Je préfère ne pas répondre')]},
+ {id:'tax',fr:'Avez-vous produit vos déclarations de revenus (Canada et Québec) pour l’an dernier ?',en:'Did you file a tax return in Canada and in Quebec for last year?',w:{fr:'La plupart des programmes passent par la déclaration.',en:'Most programs are paid through the tax return.'},o:[o('both','Both','Les deux'),o('one','Only one','Une seule'),o('no','No','Non'),o('first','First year in Canada','Première année au Canada')]}
+];
+const PERS=[
+ {name:'Amina',en:'Newcomer, PR, 2 kids, arrived 6 months ago',fr:'Nouvelle arrivante, RP, 2 enfants, arrivée il y a 6 mois',a:{qc:'y',age:'a18',partner:'y',kids:2,u6:1,status:'pr',inc:2,work:'y',home:'rh',dental:'n',dis:'n',tax:'first'}},
+ {name:'Jean',en:'58, lives alone, part-time work, rent is half his income',fr:'58 ans, vit seul, temps partiel, loyer = la moitié du revenu',a:{qc:'y',age:'a50',partner:'n',kids:0,u6:0,status:'cit',inc:1,work:'y',home:'rh',dental:'n',dis:'n',tax:'both'}},
+ {name:'Sofia',en:'24, study permit for 10 months, no income',fr:'24 ans, permis d’études depuis 10 mois, sans revenu',a:{qc:'y',age:'a18',partner:'n',kids:0,u6:0,status:'permit',months:'lt18',inc:0,work:'n',home:'rl',dental:'n',dis:'n',tax:'no'}}
+];
+const U={
+ ccb:'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html',
+ rc66:'https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc66.html',
+ rc151:'https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/rc151.html',
+ gst:'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/goods-services-tax-harmonized-sales-tax-gst-hst-credit.html',
+ cdcp:'https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html',
+ cwb:'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html',
+ cdb:'https://www.canada.ca/en/services/benefits/disability/canada-disability-benefit.html',
+ sol:'https://www.revenuquebec.ca/en/citizens/tax-credits/solidarity-tax-credit/',
+ fam:'https://www.retraitequebec.gouv.qc.ca/en/',
+ wp:'https://www.revenuquebec.ca/en/citizens/tax-credits/work-premium-tax-credits/',
+ shel:'https://www.revenuquebec.ca/en/citizens/your-situation/low-income/shelter-allowance-program/',
+ sa:'https://www.quebec.ca/en/family-and-support-for-individuals/social-assistance-social-solidarity/social-assistance',
+ clinic:'https://www.canada.ca/en/revenue-agency/services/tax/individuals/community-volunteer-income-tax-program.html'
+};
+const r=(s,en,fr)=>({s,why:{en,fr}});
+const NEWC=a=>!['cit'].includes(a.status);
+const P=[
+ {id:'ccb',tax:1,lv:'F',n:{en:'Canada Child Benefit (CCB)',fr:'Allocation canadienne pour enfants (ACE)'},amt:{en:'Up to $8,157/yr per child under 6; $6,883/yr per child 6 to 17',fr:'Jusqu’à 8 157 $/an par enfant de moins de 6 ans; 6 883 $/an de 6 à 17 ans'},url:U.ccb,
+  ev:a=>!a.kids?r('N','You have no children under 18 at home.','Vous n’avez pas d’enfant de moins de 18 ans à la maison.'):a.status==='claim'?r('N','Refugee claimants cannot get the CCB until their status changes.','Les demandeurs d’asile n’y ont pas droit avant un changement de statut.'):a.status==='permit'&&a.months==='lt18'?r('M','Permit holders can get it from their 19th month in Canada.','Les titulaires de permis y ont droit à partir du 19e mois au Canada.'):a.status==='other'?r('M','It depends on your status. A newcomer service can check.','Cela dépend de votre statut. Un organisme d’accueil peut vérifier.'):a.inc===5?r('M','You have children, but the amount shrinks at higher incomes.','Vous avez des enfants, mais le montant diminue avec un revenu élevé.'):r('L','You have children under 18 and your status allows it.','Vous avez des enfants de moins de 18 ans et votre statut le permet.'),
+  st:a=>NEWC(a)&&a.tax==='first'?[{en:'Fill in form RC66 (Canada Child Benefits Application)',fr:'Remplir le formulaire RC66 (Demande de prestations canadiennes pour enfants)',u:U.rc66},{en:'Include proof of status and arrival date',fr:'Joindre la preuve de statut et la date d’arrivée'},{en:'File your taxes every year after that to keep it',fr:'Produire vos impôts chaque année pour la garder'}]:[{en:'File your federal tax return every year',fr:'Produire votre déclaration fédérale chaque année'},{en:'Apply in CRA My Account or at birth registration',fr:'Faire la demande dans Mon dossier de l’ARC ou à l’enregistrement de la naissance'},{en:'Sign up for direct deposit',fr:'S’inscrire au dépôt direct'}]},
+ {id:'cgeb',tax:1,lv:'F',n:{en:'Canada Groceries and Essentials Benefit (formerly GST/HST credit)',fr:'Prestation canadienne pour l’épicerie et les essentiels (ancien crédit TPS/TVH)'},amt:{en:'Up to $679 single, $890 couple, +$234 per child',fr:'Jusqu’à 679 $ seul, 890 $ en couple, +234 $ par enfant'},url:U.gst,
+  ev:a=>a.status==='other'?r('M','It depends on your tax residency.','Cela dépend de votre résidence fiscale.'):a.inc<=2?r('L','Your household income is under $40,000.','Le revenu de votre ménage est sous 40 000 $.'):a.inc===3?r('M','Your income is near the upper limit.','Votre revenu est proche de la limite.'):a.kids?r('M','Your income is high, but children raise the limit.','Votre revenu est élevé, mais les enfants haussent la limite.'):r('N','Your income is above the limit for a household without children.','Votre revenu dépasse la limite pour un ménage sans enfant.'),
+  st:a=>NEWC(a)&&a.tax==='first'?[a.kids?{en:'Form RC66 also covers this benefit',fr:'Le formulaire RC66 couvre aussi cette prestation',u:U.rc66}:{en:'Fill in form RC151 for your first year',fr:'Remplir le formulaire RC151 pour votre première année',u:U.rc151},{en:'File your taxes next spring',fr:'Produire vos impôts au printemps'}]:[{en:'File your federal tax return; it is automatic',fr:'Produire votre déclaration fédérale : c’est automatique'},{en:'Sign up for direct deposit',fr:'S’inscrire au dépôt direct'}]},
+ {id:'cdcp',tax:1,lv:'F',n:{en:'Canadian Dental Care Plan',fr:'Régime canadien de soins dentaires'},amt:{en:'Dental care coverage for families under $90,000',fr:'Couverture des soins dentaires pour les familles sous 90 000 $'},url:U.cdcp,
+  ev:a=>a.dental==='y'?r('N','You already have dental insurance.','Vous avez déjà une assurance dentaire.'):a.inc===5?r('N','Household income is over $90,000.','Le revenu du ménage dépasse 90 000 $.'):a.dental==='u'?r('M','Check whether your job or a plan already covers dental care.','Vérifiez si votre emploi ou un régime couvre déjà les soins dentaires.'):r('L','No dental insurance and income under $90,000.','Aucune assurance dentaire et un revenu sous 90 000 $.'),
+  st:()=>[{en:'File your tax return',fr:'Produire votre déclaration de revenus'},{en:'Apply online or by phone',fr:'Faire la demande en ligne ou par téléphone'},{en:'Find a participating dentist',fr:'Trouver un dentiste participant'}]},
+ {id:'cwb',tax:1,lv:'F',n:{en:'Canada Workers Benefit',fr:'Allocation canadienne pour les travailleurs'},amt:{en:'About $3,812 single, $5,943 couple (2025, Quebec rates)',fr:'Environ 3 812 $ seul, 5 943 $ en couple (2025, taux du Québec)'},url:U.cwb,
+  ev:a=>{if(a.work!=='y')return r('N','No one earned work income last year.','Personne n’a eu de revenu de travail l’an dernier.');const lim=a.partner==='y'?2:1;return a.inc<=lim?r('L','You work and your income is low.','Vous travaillez et votre revenu est faible.'):a.inc===lim+1?r('M','Your income is just above the usual range.','Votre revenu est juste au-dessus de la fourchette habituelle.'):r('N','Your income is above the limit.','Votre revenu dépasse la limite.')},
+  st:()=>[{en:'Claim it on your federal tax return (Schedule 6)',fr:'La demander dans votre déclaration fédérale (annexe 6)'},{en:'Ask for advance payments if you want them during the year',fr:'Demander des versements anticipés si vous le souhaitez'}]},
+ {id:'cdb',tax:1,lv:'F',n:{en:'Canada Disability Benefit',fr:'Prestation canadienne pour les personnes handicapées'},amt:{en:'Up to $204.20/month',fr:'Jusqu’à 204,20 $/mois'},url:U.cdb,
+  ev:a=>a.dis==='n'?r('N','No long-term disability was reported.','Aucun handicap de longue durée déclaré.'):a.age==='a65'||a.age==='u18'?r('N','It is for adults aged 18 to 64.','Elle vise les adultes de 18 à 64 ans.'):a.dis==='u'?r('M','If someone has a disability, it may apply.','Si une personne a un handicap, elle pourrait s’appliquer.'):a.inc<=(a.partner==='y'?2:1)?r('L','Disability reported, aged 18 to 64, low income.','Handicap déclaré, 18 à 64 ans, faible revenu.'):r('M','Disability reported, but your income may reduce the amount.','Handicap déclaré, mais votre revenu peut réduire le montant.'),
+  st:()=>[{en:'Get approved for the Disability Tax Credit (form T2201)',fr:'Faire approuver le crédit d’impôt pour personnes handicapées (formulaire T2201)'},{en:'File your tax return',fr:'Produire votre déclaration de revenus'},{en:'Apply for the benefit online',fr:'Demander la prestation en ligne'}]},
+ {id:'sol',tax:1,lv:'Q',n:{en:'Solidarity tax credit',fr:'Crédit d’impôt pour solidarité'},amt:{en:'Varies; ends at $64,545 single, $70,395 couple (+$2,634 per child)',fr:'Variable; prend fin à 64 545 $ seul, 70 395 $ en couple (+2 634 $ par enfant)'},url:U.sol,
+  ev:a=>a.qc!=='y'?r('N','You do not live in Quebec.','Vous n’habitez pas au Québec.'):a.status==='claim'?r('N','Refugee claimants are not eligible.','Les demandeurs d’asile n’y ont pas droit.'):a.status==='permit'&&a.months==='lt18'?r('N','Permit holders need 18 months in Canada first.','Les titulaires de permis doivent d’abord avoir 18 mois au Canada.'):a.age==='u18'&&!a.kids?r('N','You must be 18 or older, or a parent.','Il faut avoir 18 ans ou plus, ou être parent.'):a.inc<=3?r('L','You live in Quebec and your income is under $60,000.','Vous habitez au Québec et votre revenu est sous 60 000 $.'):a.inc===4&&(a.kids||a.partner==='y')?r('M','Your income is near the limit for your household.','Votre revenu est proche de la limite pour votre ménage.'):r('N','Your income is above the limit.','Votre revenu dépasse la limite.'),
+  st:()=>[{en:'Fill in Schedule D of your Quebec tax return',fr:'Remplir l’annexe D de votre déclaration du Québec'},{en:'Sign up for direct deposit with Revenu Québec',fr:'S’inscrire au dépôt direct à Revenu Québec'}]},
+ {id:'fam',tax:0,lv:'Q',n:{en:'Family Allowance (Retraite Québec)',fr:'Allocation famille (Retraite Québec)'},amt:{en:'Up to $3,068/yr per child, +$1,077 single parent (2026)',fr:'Jusqu’à 3 068 $/an par enfant, +1 077 $ famille monoparentale (2026)'},url:U.fam,
+  ev:a=>a.qc!=='y'?r('N','You do not live in Quebec.','Vous n’habitez pas au Québec.'):!a.kids?r('N','You have no children under 18 at home.','Vous n’avez pas d’enfant de moins de 18 ans à la maison.'):['permit','claim','other'].includes(a.status)?r('M','You have children; rules differ for your status.','Vous avez des enfants; les règles diffèrent selon votre statut.'):r('L','You live in Quebec with children under 18.','Vous habitez au Québec avec des enfants de moins de 18 ans.'),
+  st:a=>a.tax==='first'||NEWC(a)?[{en:'Apply to Retraite Québec as a newcomer family',fr:'Faire une demande à Retraite Québec comme famille nouvellement arrivée'},{en:'File your Quebec tax return each year',fr:'Produire votre déclaration du Québec chaque année'}]:[{en:'Automatic after birth registration in Quebec',fr:'Automatique après l’enregistrement de la naissance au Québec'},{en:'File your Quebec tax return each year',fr:'Produire votre déclaration du Québec chaque année'}]},
+ {id:'wp',tax:1,lv:'Q',n:{en:'Work premium',fr:'Prime au travail'},amt:{en:'Varies; ends at $24,475 single, $59,369 couple with kids (2025)',fr:'Variable; prend fin à 24 475 $ seul, 59 369 $ couple avec enfants (2025)'},url:U.wp,
+  ev:a=>{if(a.qc!=='y')return r('N','You do not live in Quebec.','Vous n’habitez pas au Québec.');if(a.work!=='y')return r('N','No one earned work income last year.','Personne n’a eu de revenu de travail l’an dernier.');if(['permit','claim'].includes(a.status))return r('N','Permit holders and claimants are not eligible.','Les titulaires de permis et demandeurs d’asile n’y ont pas droit.');const fam=a.kids||a.partner==='y',lim=fam?3:1;return a.inc<=lim?r('L','You work in Quebec and your income is under the limit.','Vous travaillez au Québec et votre revenu est sous la limite.'):a.inc===lim+1?r('M','Your income is near the limit.','Votre revenu est proche de la limite.'):r('N','Your income is above the limit.','Votre revenu dépasse la limite.')},
+  st:()=>[{en:'Claim it on your Quebec tax return',fr:'La demander dans votre déclaration du Québec'},{en:'Ask for advance payments if you want them',fr:'Demander des versements anticipés si vous le souhaitez'}]},
+ {id:'shel',tax:1,lv:'Q',n:{en:'Shelter Allowance',fr:'Allocation-logement'},amt:{en:'Monthly allowance set by Revenu Québec',fr:'Allocation mensuelle fixée par Revenu Québec'},url:U.shel,
+  ev:a=>a.qc!=='y'?r('N','You do not live in Quebec.','Vous n’habitez pas au Québec.'):!(a.age==='a50'||a.age==='a65'||a.kids)?r('N','It is for people 50+ or families with children.','Elle vise les 50 ans et plus ou les familles avec enfants.'):a.home==='rl'?r('N','Your rent is under a third of your income.','Votre loyer est sous le tiers de votre revenu.'):a.home!=='rh'?r('M','Owners and other housing may qualify; check.','Les propriétaires et autres logements peuvent y avoir droit : vérifiez.'):a.inc<=2?r('L','You rent, pay over a third of your income and your income is under $40,000.','Vous êtes locataire, payez plus du tiers de votre revenu et gagnez moins de 40 000 $.'):a.inc===3?r('M','Your income is near the limit.','Votre revenu est proche de la limite.'):r('N','Your income is above the limit.','Votre revenu dépasse la limite.'),
+  st:()=>[{en:'File your Quebec tax return',fr:'Produire votre déclaration du Québec'},{en:'Apply to Revenu Québec (form renewed each year)',fr:'Faire la demande à Revenu Québec (chaque année)'},{en:'Keep your lease handy',fr:'Garder votre bail à portée de main'}]},
+ {id:'sa',tax:0,lv:'Q',n:{en:'Social Assistance Program (last-resort aid)',fr:'Programme d’aide sociale (aide de dernier recours)'},amt:{en:'$800/month basic benefit for a single adult, + $45 adjustment',fr:'800 $/mois de prestation de base pour un adulte seul, + 45 $ d’ajustement'},url:U.sa,
+  ev:a=>a.qc!=='y'?r('N','You do not live in Quebec.','Vous n’habitez pas au Québec.'):a.status==='permit'?r('N','Work and study permit holders are not eligible.','Les titulaires de permis de travail ou d’études n’y ont pas droit.'):a.inc===0?r('L','Your household income is very low.','Le revenu de votre ménage est très faible.'):a.inc===1?r('M','It depends on your assets and exact income.','Cela dépend de vos avoirs et de votre revenu exact.'):r('N','Your income is above the limit.','Votre revenu dépasse la limite.'),
+  st:()=>[{en:'Apply online or meet an officer',fr:'Faire la demande en ligne ou rencontrer un agent'},{en:'Phone: 514-873-4000',fr:'Téléphone : 514-873-4000'}]}
+];
+function evaluate(a){
+ const unk=a.inc===-1||a.inc===undefined;const aa={...a,inc:unk?2:a.inc};
+ const notFiled=['no','one','first'].includes(a.tax);
+ return P.map(p=>{let x=p.ev(aa);let s=x.s,f=false;
+  if(unk&&s==='L')s='M';
+  if(s==='L'&&p.tax&&notFiled)f=true;
+  return{p,s,f,why:x.why,steps:p.st(aa)}});
+}
+const qs=()=>Q.filter(q=>!q.when||q.when(S.a));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+function home(){
+ return `<h1>${t(T.title)}</h1><p class="lead">${t(T.lead)}</p>
+ <div class="pas"><div class="pa"><strong>${t(T.need)}</strong>${t(T.needT)}</div><div class="pa"><strong>${t(T.aud)}</strong>${t(T.audT)}</div><div class="pa"><strong>${t(T.sol)}</strong>${t(T.solT)}</div></div>
+ <button class="btn wide" data-act="start">${t(T.start)} →</button>
+ <p class="small" style="margin-top:10px">🔒 ${t(T.priv)}</p>
+ <h2>${t(T.demo)}</h2><div class="pers">${PERS.map((p,i)=>`<button class="per" data-pers="${i}"><b>${p.name}</b><small>${t(p)}</small></button>`).join('')}</div>`;
+}
+function question(){
+ const L=qs();if(S.i>=L.length)S.i=L.length-1;const q=L[S.i],a=S.a;
+ let body;
+ if(q.type==='kids'){const pk=(k,max)=>`<div class="pick">${[0,1,2,3,4,5].filter(n=>n<=max).map(n=>`<button class="opt ${a[k]===n?'on':''}" data-k="${k}" data-n="${n}">${n===5?'5+':n}</button>`).join('')}</div>`;
+  body=`<p style="margin-top:14px"><b>${t(T.kids)}</b></p>${pk('kids',5)}${a.kids?`<p><b>${t(T.u6)}</b></p>${pk('u6',a.kids)}`:''}`;}
+ else body=`<div class="opts">${q.o.map(x=>`<button class="opt ${a[q.id]===x.v?'on':''}" data-q="${q.id}" data-v="${x.v}">${t(x)}</button>`).join('')}</div>`;
+ const done=q.type==='kids'?a.kids!==undefined:a[q.id]!==undefined;const last=S.i===L.length-1;
+ return `<div class="small">${t(T.qof)} ${S.i+1} ${t(T.of)} ${L.length}</div><div class="prog"><i style="width:${(S.i+1)/L.length*100}%"></i></div>
+ <div class="qcard"><h1>${t(q)}</h1>${body}<p class="why">${t(T.whyQ)} ${t(q.w)}</p></div>
+ <div class="nav"><button class="btn sec" data-act="back">← ${t(T.back)}</button>${q.type==='kids'||last?`<button class="btn" data-act="next" ${done?'':'disabled style="opacity:.45"'}>${last?t(T.seeRes):t(T.next)} →</button>`:''}</div>`;
+}
+function results(){
+ const R=evaluate(S.a);const g={L:[],M:[],N:[]};R.forEach(x=>g[x.s].push(x));
+ const notFiled=['no','one','first'].includes(S.a.tax);
+ const card=x=>`<details class="card"${x.s==='L'?' open':''}><summary><div><div class="lvl">${x.p.lv==='F'?'Canada':'Québec'}</div><h3>${t(x.p.n)}</h3></div><span class="tag ${x.s}">${x.f?t(T.Lf):t(T[x.s])}</span><div class="amt">${t(T.max)} : ${t(x.p.amt)}</div></summary>
+  <div class="body"><p class="reason"><b>${t(T.why)} :</b> ${t(x.why)}</p>${x.s!=='N'?`<b>${t(T.steps)} :</b><ol>${(x.f&&!(x.steps[0].u)?[{en:'File your tax returns first (free clinics can help)',fr:'Produire d’abord vos déclarations (cliniques gratuites)'}]:[]).concat(x.steps).slice(0,3).map(s=>`<li>${t(s)}${s.u?` · <a href="${s.u}" target="_blank" rel="noopener">${S.lang==='fr'?'formulaire':'form'}</a>`:''}</li>`).join('')}</ol>`:''}<a href="${x.p.url}" target="_blank" rel="noopener">${t(T.off)} ↗</a></div></details>`;
+ const permitWait=S.a.status==='permit'&&S.a.months==='lt18'?`<p><b>${S.lang==='fr'?'Revenez au 19e mois :':'Come back in month 19:'}</b> ${S.lang==='fr'?'plusieurs programmes s’ouvrent après 18 mois au Canada.':'several programs open up after 18 months in Canada.'}</p>`:'';
+ const fileCard=`<div class="alert"><h2>${t(T.fileT)}</h2><p>${t(T.fileB)}</p>${permitWait}<a class="btn" href="${U.clinic}" target="_blank" rel="noopener">${t(T.clinic)} ↗</a></div>`;
+ return `<h1>${t(T.resT)}</h1>
+ <div class="sum"><div class="L"><b>${g.L.length}</b><span>${t(T.L)}</span></div><div class="M"><b>${g.M.length}</b><span>${t(T.M)}</span></div><div class="N"><b>${g.N.length}</b><span>${t(T.N)}</span></div></div>
+ ${notFiled?fileCard:''}
+ ${g.L.length?`<h2>${t(T.gL)}</h2>${g.L.map(card).join('')}`:''}
+ ${g.M.length?`<h2>${t(T.gM)}</h2>${g.M.map(card).join('')}`:''}
+ ${g.N.length?`<h2>${t(T.gN)}</h2>${g.N.map(card).join('')}`:''}
+ ${notFiled?'':fileCard.replace('class="alert"','class="alert" style="border-color:var(--line)"')}
+ <div class="row" style="margin-top:18px"><button class="btn sec" data-act="edit">${t(T.edit)}</button><button class="btn sec" data-act="clear">${t(T.again)}</button></div>
+ <p class="disc">${t(T.disc)}</p>`;
+}
+function render(){
+ document.documentElement.lang=S.lang;document.title=S.lang==='fr'?'Mes prestations Québec':'My Quebec benefits';
+ document.getElementById('lang').textContent=S.lang==='fr'?'EN':'FR';
+ document.getElementById('clear').textContent=t(T.clear);
+ app.innerHTML=S.screen==='home'?home():S.screen==='q'?question():results();
+}
+function go(screen){S.screen=screen;render();window.scrollTo(0,0)}
+function clear(){S.a={};S.i=0;go('home')}
+function adv(){const L=qs();if(S.i<L.length-1){S.i++;go('q')}else go('res')}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pers!==undefined){S.a={...PERS[+b.dataset.pers].a};go('res');return}
+ if(b.dataset.q){const q=Q.find(x=>x.id===b.dataset.q);const v=q.o.find(x=>String(x.v)===b.dataset.v).v;S.a[q.id]=v;if(q.id==='status'&&v!=='permit')delete S.a.months;render();setTimeout(adv,180);return}
+ if(b.dataset.k){S.a[b.dataset.k]=+b.dataset.n;if(b.dataset.k==='kids'&&(S.a.u6??0)>S.a.kids)S.a.u6=S.a.kids;if(b.dataset.k==='kids'&&S.a.u6===undefined)S.a.u6=0;render();return}
+ const act=b.dataset.act;if(b.disabled)return;
+ if(act==='start'){S.i=0;go('q')}
+ else if(act==='next')adv();
+ else if(act==='back'){if(S.i>0){S.i--;go('q')}else go('home')}
+ else if(act==='edit'){S.i=0;go('q')}
+ else if(act==='clear')clear();
+});
+document.getElementById('lang').addEventListener('click',()=>{S.lang=S.lang==='fr'?'en':'fr';render()});
+document.getElementById('clear').addEventListener('click',clear);
+const hm=document.getElementById('home');hm.addEventListener('click',()=>go('home'));hm.addEventListener('keydown',e=>{if(e.key==='Enter')go('home')});
+render();
+}
+</script>
+</body>
+</html>
